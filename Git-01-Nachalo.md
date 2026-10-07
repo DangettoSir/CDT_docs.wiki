@@ -2,7 +2,7 @@
 
 # Git · 1. Начало работы
 
-Пустой репозиторий через `git init` и `remote add`
+Пустой репозиторий на GitBucket
 
 <img src="docs/images/logo_white.png" alt="Логотип КЦТ" width="200">
 
@@ -12,28 +12,30 @@
 
 ---
 
-## Что мы делаем
+## Что делаем
 
-На первой паре:
-
-1. Создаём **пустой** репозиторий на сервере (GitBucket / GitHub)
-2. Локально инициализируем Git
-3. Подключаем удалённый репозиторий
-4. Создаём `README.md`
-5. Делаем первый коммит и отправляем на сервер
+Создаём пустой репозиторий на GitBucket и заливаем туда первый файл через `git remote add origin` и `git push -u origin master`.
 
 ---
 
-## Пошагово
+## Шаг 1. Создай пустой репозиторий на GitBucket
 
-### Шаг 1. Создай пустой репозиторий на сервере
+1. Зайди в GitBucket
+2. **New Repository**
+3. Имя проекта
+4. **Ничего не ставь** (без README, без .gitignore, без лицензии)
+5. Create Repository
 
-- New Repository
-- Имя проекта
-- **Без** README, **без** .gitignore, **без** лицензии (полностью пустой)
-- Скопируй SSH-ссылку (например `git@сервер:логин/проект.git`)
+После создания GitBucket покажет блок инструкций.  
+Нас интересует раздел:
 
-### Шаг 2. Создай папку проекта и инициализируй Git
+**Push an existing repository from the command line**
+
+Скопируй оттуда ссылку (она понадобится дальше).
+
+---
+
+## Шаг 2. Локально
 
 ```bash
 mkdir имя-проекта
@@ -41,62 +43,59 @@ cd имя-проекта
 git init
 ```
 
-### Шаг 3. Подключи удалённый репозиторий
+---
 
-```bash
-git remote add origin git@сервер:логин/проект.git
-```
-
-Проверка:
-
-```bash
-git remote -v
-```
-
-### Шаг 4. Создай README.md
+## Шаг 3. Создай README.md
 
 ```bash
 echo "# Мой первый проект" > README.md
 ```
 
-Или открой файл в редакторе и напиши текст.
+---
 
-### Шаг 5. Первый коммит и отправка
+## Шаг 4. Первый коммит
 
 ```bash
 git add README.md
 git commit -m "docs: initial README"
-git branch -M master
-git push -u origin master
 ```
 
 ---
 
-## Что происходит на каждом шаге
+## Шаг 5. Подключи origin и запушь
 
-| Команда | Зачем |
-|---------|-------|
-| `git init` | Создаёт локальный репозиторий (папка `.git`) |
-| `git remote add origin ...` | Привязывает локальный репозиторий к серверу |
-| `git add` | Добавляет файл в staging |
-| `git commit` | Создаёт снимок |
-| `git branch -M master` | Называет текущую ветку `master` |
-| `git push -u origin master` | Отправляет ветку на сервер и запоминает upstream |
+Подставь свою ссылку из GitBucket:
+
+```bash
+git remote add origin git@сервер:логин/имя-проекта.git
+git push -u origin master
+```
+
+Именно эти две команды показывает GitBucket на странице пустого репозитория.
 
 ---
 
 ## Проверка
 
-Обнови страницу репозитория в браузере.  
-Должен появиться файл `README.md` и один коммит.
+Обнови страницу репозитория в GitBucket.  
+Должен появиться файл `README.md`.
 
 ---
 
-## Картинка для понимания
+## Если ветка называется main
 
-![Три области Git](https://git-scm.com/book/en/v2/images/areas.png)
+Иногда создаётся ветка `main`. Тогда:
 
-*Источник: официальная книга Pro Git. Working Directory → Staging Area → Repository.*
+```bash
+git branch -M master
+git push -u origin master
+```
+
+или пушь в main:
+
+```bash
+git push -u origin main
+```
 
 ---
 
