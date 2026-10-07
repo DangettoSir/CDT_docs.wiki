@@ -1,49 +1,56 @@
 # Вики «Введение в специальность» · КЦТ
 
-Готовый набор страниц для GitHub Wiki (или GitBucket).
+Готовый набор страниц для **GitHub Wiki**.
 
-## Содержимое
+## Важно про ссылки в GitHub Wiki
 
-- Предмет **Введение в специальность**
-  - Полный гайд по **Git** (с нуля)
-  - Основы **РедОС / Linux** (структура системы, команды, права)
-- Красивые HTML-шапки и футеры
-- Шаблоны страниц
-- Отдельный блок **tasks/** — практические задания по Git с нарастающей сложностью
+Пространство имён страниц **плоское**.  
+Папки на диске — только для удобства хранения.  
+В сайдбаре и внутри страниц ссылки пишутся **без пути и без .md**:
 
-## Как залить в Wiki
+```markdown
+[Начало работы](Git-01-Nachalo)
+```
+
+Нельзя писать:
+- `subjects/.../01-nachalo`
+- `Git-01-Nachalo.md`
+
+Иначе GitHub отдаёт raw.githubusercontent.com.
+
+## Как залить
 
 ```bash
 git clone https://github.com/USER/REPO.wiki.git
 cd REPO.wiki
-# скопировать всё содержимое этой папки сюда
-# положить logo_dark.png в docs/images/
+# скопировать всё содержимое этой папки
+# положить logo_white.png в docs/images/
 git add .
 git commit -m "docs: init wiki Введение в специальность"
 git push
 ```
 
-## Структура
+## Структура файлов
 
 ```
-wiki-vvedenie/
 ├── Home.md
-├── _Sidebar.md
+├── _Sidebar.md          ← ссылки только по имени страницы
 ├── _Footer.md
-├── subjects/vvedenie-v-specialnost/
-│   ├── 00-obzor.md
-│   ├── git/          (9 файлов)
-│   └── redos/        (5 файлов)
+├── Vvedenie-Obzor.md
+├── Git-01-Nachalo.md
+├── Git-02-Bazovye.md
+├── ...
+├── RedOS-01-Osnovy.md
+├── ...
 ├── templates/
-├── tasks/            ← практические задания (отдельно)
+├── tasks/               ← практические задания (отдельный блок)
 └── docs/images/
+    └── logo_white.png   ← обязательно положи сюда
 ```
 
-## Логотипы
+## Логотип
 
-Положи в `docs/images/`:
-
-- `logo_dark.png` — основной
-- `logo_white.png` — по желанию
+Используется **logo_white.png**.  
+Положи файл в `docs/images/logo_white.png`.
 
 ©2021–2026 АНПОО «Колледж Цифровых Технологий»

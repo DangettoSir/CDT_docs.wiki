@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="./docs/images/logo_dark.png" alt="Логотип КЦТ" width="160">
+<img src="docs/images/logo_white.png" alt="Логотип КЦТ" width="160">
 
 <br>
 
