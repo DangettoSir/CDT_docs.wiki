@@ -25,7 +25,6 @@
 6. [Примеры](Git-06-Primery)
 7. [Траблшутинг](Git-07-Troubleshooting)
 8. [Правила коммитов](Git-08-Pravila-Kommitov)
-9. [Полезные инструменты](Git-09-Instrumenty)
 
 ---
 
